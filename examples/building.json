@@ -1,0 +1,21 @@
+{
+  "id": "b1",
+  "name": "Budynek A",
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Parter",
+      "rooms": [
+        { "id": "r1", "name": "Pokój 101", "area": 20.0, "cube": 55.0, "heating": 40.0, "light": 300.0 },
+        { "id": "r2", "name": "Korytarz",  "area": 35.5, "cube": 99.4, "heating": 25.0, "light": 120.0 }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Piętro 1",
+      "rooms": [
+        { "id": "r3", "name": "Pokój 201", "area": 18.0, "cube": 50.4, "heating": 38.0, "light": 250.0 }
+      ]
+    }
+  ]
+}

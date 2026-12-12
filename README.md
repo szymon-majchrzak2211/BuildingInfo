@@ -13,3 +13,14 @@ Struktura danych:
 	-	cube = kubatura pomieszczenia w m^3
 	-	heating = poziom zużycia energii ogrzewania (float)
 	-	light – łączna moc oświetlenia
+
+
+## REST API
+
+Aplikacja udostępnia funkcje przez REST (`POST /api/area`, `/api/cube`, `/api/light-per-area`, ciało = budynek w JSON).
+Szczegóły (format JSON, błędy, architektura, jak dodać funkcję): [docs/REST_API.md](docs/REST_API.md).
+
+```bash
+mvn package && java -jar target/building-info-0.1.jar
+curl -X POST -H "Content-Type: application/json" --data @examples/building.json "http://localhost:8080/api/area?locationId=r1"
+```
