@@ -11,6 +11,11 @@ public class BuildingInfo {
         this.transforms = transforms;
     }
 
+    /**
+     * Function to transform text
+     * @param text text to be transformed
+     * @return transformed text
+     */
     public String transform(String text){
         // of course, normally it would do something based on the transforms
         return text.toUpperCase();
