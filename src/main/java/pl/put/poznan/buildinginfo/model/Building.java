@@ -7,9 +7,10 @@ import java.util.List;
 /**
  * Budynek – kompozyt najwyższego poziomu, zawierający poziomy.
  * <p>
- * Metody obliczeniowe to na razie zaślepki ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne
- * za elementy #2–#5 rejestru produktu. Dopóki zaślepka rzuca {@link UnsupportedOperationException},
- * REST API zwraca dla tej funkcji kod 501 (Not Implemented).
+ * Powierzchnia jest sumą powierzchni poziomów.
+ * Kubatura jest sumą kubatur poziomów.
+ * Pozostałe metody obliczeniowe są zaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
+ * rejestru produktu.
  */
 public class Building implements Location {
 
@@ -51,16 +52,34 @@ public class Building implements Location {
         return name;
     }
 
+    /**
+     * Oblicza powierzchnię budynku jako sumę powierzchni jego poziomów.
+     *
+     * @return powierzchnia budynku w m^2
+     */
     @Override
     public float getArea() {
-        // TODO (element #2, zespół): suma getArea() poziomów.
-        throw new UnsupportedOperationException("Powierzchnia budynku (element #2) nie jest jeszcze zaimplementowana");
+        float area = 0.0f;
+        for (Floor floor : floors) {
+            area += floor.getArea();
+        }
+        return area;
     }
 
+    /**
+     * Oblicza kubaturę budynku jako sumę kubatur jego poziomów.
+     * Funkcja podaje wynik zaokrąglony do 1 miejsca po przecinku.
+     *
+     * @return kubatura budynku w m^3
+     */
     @Override
     public float getCube() {
-        // TODO (element #3, zespół): suma getCube() poziomów.
-        throw new UnsupportedOperationException("Kubatura budynku (element #3) nie jest jeszcze zaimplementowana");
+        float cube = 0.0f;
+        for (Floor floor : floors) {
+            cube += floor.getCube();
+        }
+        float rounded = Math.round(cube*10.0f)/10.0f;
+        return rounded;
     }
 
     @Override

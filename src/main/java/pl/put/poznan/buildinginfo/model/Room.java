@@ -40,11 +40,21 @@ public class Room implements Location {
         return name;
     }
 
+    /**
+     * Zwraca powierzchnię pomieszczenia.
+     *
+     * @return powierzchnia pomieszczenia w m^2
+     */
     @Override
     public float getArea() {
         return area;
     }
 
+    /**
+     * Zwraca kubaturę pomieszczenia.
+     *
+     * @return kubatura pomieszczenia w m^3
+     */
     @Override
     public float getCube() {
         return cube;

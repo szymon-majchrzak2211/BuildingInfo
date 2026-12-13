@@ -7,9 +7,10 @@ import java.util.List;
 /**
  * Poziom (kondygnacja) – kompozyt zawierający pomieszczenia.
  * <p>
- * Metody obliczeniowe to na razie zaślepki ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne
- * za elementy #2–#5 rejestru produktu. Dopóki zaślepka rzuca {@link UnsupportedOperationException},
- * REST API zwraca dla tej funkcji kod 501 (Not Implemented).
+ * Powierzchnia jest sumą powierzchni pomieszczeń.
+ * Kubatura jest sumą kubatur poziomów.
+ * Pozostałe metody obliczeniowe sązaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
+ * rejestru produktu.
  */
 public class Floor implements Location {
 
@@ -51,16 +52,34 @@ public class Floor implements Location {
         return name;
     }
 
+    /**
+     * Oblicza powierzchnię poziomu jako sumę powierzchni jego pomieszczeń.
+     *
+     * @return powierzchnia poziomu w m^2
+     */
     @Override
     public float getArea() {
-        // TODO (element #2, zespół): suma getArea() pomieszczeń.
-        throw new UnsupportedOperationException("Powierzchnia poziomu (element #2) nie jest jeszcze zaimplementowana");
+        float area = 0.0f;
+        for (Room room : rooms) {
+            area += room.getArea();
+        }
+        return area;
     }
 
+    /**
+     * Oblicza kubaturę poziomu jako sumę kubatur jego pomieszczeń.
+     * Funkcja podaje wynik zaokrąglony do 1 miejsca po przecinku.
+     *
+     * @return kubatura poziomu w m^3
+     */
     @Override
     public float getCube() {
-        // TODO (element #3, zespół): suma getCube() pomieszczeń.
-        throw new UnsupportedOperationException("Kubatura poziomu (element #3) nie jest jeszcze zaimplementowana");
+        float cube = 0.0f;
+        for (Room room : rooms) {
+            cube += room.getCube();
+        }
+        float rounded = Math.round(cube*10.0f)/10.0f;
+        return rounded;
     }
 
     @Override
