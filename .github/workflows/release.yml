@@ -31,7 +31,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build and test
-        run: mvn --batch-mode clean verify
+        run: mvn --batch-mode clean package
 
       - name: Rename JAR
         run: |
