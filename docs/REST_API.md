@@ -41,7 +41,7 @@ Może wskazywać budynek, poziom albo pomieszczenie.
 
 | Funkcja | Element | Żądanie | Odpowiedź (200) | Stan |
 |---|---|---|---|---|
-| Powierzchnia [m²] | #2 | `POST /api/area?locationId=…` | `{"locationId":"f1","area":120.0}` | pomieszczenie ✔, poziom/budynek – TODO w modelu |
+| Powierzchnia [m²] | #2 | `POST /api/area?locationId=…` | `{"locationId":"f1","area":120.0}` | pomieszczenie ✔, poziom/budynek gotowe
 | Kubatura [m³] | #3 | `POST /api/cube?locationId=…` | `{"locationId":"f1","cube":300.0}` | pomieszczenie ✔, poziom/budynek – TODO w modelu |
 | Moc oświetlenia / m² | #4 | `POST /api/light-per-area?locationId=…` | `{"locationId":"f1","lightPerArea":12.5}` | TODO w modelu |
 | Ogrzewanie / m³ | #5 | (poza Sprintem #1) | – | – |
