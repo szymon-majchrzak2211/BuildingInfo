@@ -40,7 +40,7 @@ jobs:
             ! -name '*-javadoc.jar' | head -n 1)
 
           test -n "$JAR"
-          cp "$JAR" "target/application-${{ steps.version.outputs.version }}.jar"
+          cp "$JAR" "target/building_info-${{ steps.version.outputs.version }}.jar"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -48,4 +48,4 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: Release ${{ github.ref_name }}
           generate_release_notes: true
-          files: target/application-${{ steps.version.outputs.version }}.jar
+          files: target/building_info-${{ steps.version.outputs.version }}.jar
