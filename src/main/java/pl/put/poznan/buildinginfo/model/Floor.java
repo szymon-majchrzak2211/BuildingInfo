@@ -69,15 +69,59 @@ public class Floor implements Location {
         throw new UnsupportedOperationException("Ogrzewanie poziomu (element #5) nie jest jeszcze zaimplementowane");
     }
 
+    /**
+     * Łączna moc oświetlenia poziomu (element #4 rejestru produktu).
+     *
+     * @return suma {@link Room#getLight()} wszystkich pomieszczeń poziomu; {@code 0} dla poziomu bez pomieszczeń
+     */
     @Override
     public float getLight() {
-        // TODO (element #4, zespół): suma getLight() pomieszczeń.
-        throw new UnsupportedOperationException("Moc oświetlenia poziomu (element #4) nie jest jeszcze zaimplementowana");
+        float sum = 0f;
+        for (Room room : rooms) {
+            sum += room.getLight();
+        }
+        return sum;
     }
 
+    /**
+     * Moc oświetlenia na jednostkę powierzchni poziomu (element #4 rejestru produktu).
+     * <p>
+     * Wyliczana jako <b>średnia arytmetyczna</b> mocy na m^2 ({@link Room#getLightPerArea()})
+     * pomieszczeń poziomu. Pomieszczenia o zerowej powierzchni są pomijane, bo moc na m^2
+     * nie jest dla nich określona.
+     * <p>
+     * Przykład: pomieszczenia 300 W / 20 m^2 (15 W/m^2) i 120 W / 40 m^2 (3 W/m^2)
+     * dają dla poziomu {@code (15 + 3) / 2 = 9} W/m^2.
+     *
+     * @return średnia moc oświetlenia na m^2 na poziomie; {@code 0}, gdy poziom nie ma
+     *         żadnego pomieszczenia o niezerowej powierzchni
+     * @see #hasLightPerArea()
+     */
     @Override
     public float getLightPerArea() {
-        // TODO (element #4, zespół): średnia moc oświetlenia / m^2 na poziomie.
-        throw new UnsupportedOperationException("Moc oświetlenia / m^2 (element #4) nie jest jeszcze zaimplementowana");
+        float sum = 0f;
+        int count = 0;
+        for (Room room : rooms) {
+            if (room.hasArea()) {
+                sum += room.getLightPerArea();
+                count++;
+            }
+        }
+        return count == 0 ? 0f : sum / count;
+    }
+
+    /**
+     * Sprawdza, czy dla poziomu da się wyznaczyć moc oświetlenia na m^2, czyli czy ma
+     * co najmniej jedno pomieszczenie o niezerowej powierzchni.
+     *
+     * @return {@code true}, gdy poziom bierze udział w średniej liczonej dla budynku
+     */
+    public boolean hasLightPerArea() {
+        for (Room room : rooms) {
+            if (room.hasArea()) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -60,9 +60,30 @@ public class Room implements Location {
         return light;
     }
 
+    /**
+     * Moc oświetlenia na jednostkę powierzchni pomieszczenia (element #4 rejestru produktu).
+     * <p>
+     * Wyliczana jako {@code light / area}. Dla pomieszczenia o zerowej powierzchni moc na m^2
+     * nie jest określona – metoda zwraca wtedy {@code 0}, a pomieszczenie jest pomijane przy
+     * liczeniu średniej dla poziomu (zob. {@link #hasArea()}).
+     *
+     * @return moc oświetlenia na m^2 lub {@code 0}, gdy powierzchnia wynosi {@code 0}
+     */
     @Override
     public float getLightPerArea() {
-        // TODO (element #4, zespół): light / area dla pomieszczenia (uwaga na area == 0).
-        throw new UnsupportedOperationException("Moc oświetlenia / m^2 (element #4) nie jest jeszcze zaimplementowana");
+        if (!hasArea()) {
+            return 0f;
+        }
+        return light / area;
+    }
+
+    /**
+     * Sprawdza, czy pomieszczenie ma niezerową powierzchnię, czyli czy da się dla niego
+     * wyznaczyć moc oświetlenia na m^2.
+     *
+     * @return {@code true}, gdy {@code area > 0}
+     */
+    public boolean hasArea() {
+        return area > 0;
     }
 }

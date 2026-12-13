@@ -43,7 +43,7 @@ Może wskazywać budynek, poziom albo pomieszczenie.
 |---|---|---|---|---|
 | Powierzchnia [m²] | #2 | `POST /api/area?locationId=…` | `{"locationId":"f1","area":120.0}` | pomieszczenie ✔, poziom/budynek – TODO w modelu |
 | Kubatura [m³] | #3 | `POST /api/cube?locationId=…` | `{"locationId":"f1","cube":300.0}` | pomieszczenie ✔, poziom/budynek – TODO w modelu |
-| Moc oświetlenia / m² | #4 | `POST /api/light-per-area?locationId=…` | `{"locationId":"f1","lightPerArea":12.5}` | TODO w modelu |
+| Moc oświetlenia / m² | #4 | `POST /api/light-per-area?locationId=…` | `{"locationId":"f1","lightPerArea":12.5}` | ✔ pomieszczenie: light/area; poziom: średnia z pomieszczeń; budynek: średnia z poziomów (lokacje o powierzchni 0 pomijane) |
 | Ogrzewanie / m³ | #5 | (poza Sprintem #1) | – | – |
 | Próg ogrzewania | #6 | (poza Sprintem #1) | – | – |
 
