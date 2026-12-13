@@ -28,11 +28,17 @@ public interface Location {
     float getLight();
 
     /**
-     * Moc oświetlenia na m^2 (element #4 rejestru produktu).
-     * Pomieszczenie: light / area; poziom: średnia z pomieszczeń; budynek: średnia z poziomów.
+     * Moc oświetlenia w przeliczeniu na jednostkę powierzchni (element #4 rejestru produktu).
+     * <ul>
+     *     <li>{@link Room pomieszczenie} – {@code light / area};</li>
+     *     <li>{@link Floor poziom} – średnia moc na m^2 pomieszczeń poziomu;</li>
+     *     <li>{@link Building budynek} – średnia moc na m^2 poziomów budynku.</li>
+     * </ul>
+     * Lokacje o zerowej powierzchni nie mają określonej mocy na m^2: zwracają {@code 0}
+     * i są pomijane przy liczeniu średnich.
      * <p>Metoda spoza UML – dodana, bo jest potrzebna do endpointu {@code /api/light-per-area}.
      *
-     * @return moc oświetlenia na jednostkę powierzchni
+     * @return moc oświetlenia na jednostkę powierzchni (np. W/m^2)
      */
     float getLightPerArea();
 }

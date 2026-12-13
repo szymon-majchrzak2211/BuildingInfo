@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import static org.hamcrest.Matchers.closeTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -83,21 +84,38 @@ class BuildingInfoControllerTest {
                 .andExpect(jsonPath("$.message").value("id: pole wymagane"));
     }
 
+    // --- moc oświetlenia na m^2 (element #4) ---
+
     @Test
-    void areaOfFloorReturnsJson() throws Exception {
-        postJson("/api/area?locationId=f1", building())
+    void lightPerAreaOfRoom() throws Exception {
+        // r1: 300 / 20 = 15
+        postJson("/api/light-per-area?locationId=r1", building())
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.locationId").value("f1"))
-                .andExpect(jsonPath("$.area").value(55.5));
+                .andExpect(jsonPath("$.locationId").value("r1"))
+                .andExpect(jsonPath("$.lightPerArea", closeTo(15.0, 1e-4)));
     }
 
     @Test
-    void areaOfBuildingReturnsJson() throws Exception {
-        postJson("/api/area", building())
+    void lightPerAreaOfFloorIsAverageOfRooms() throws Exception {
+        // f1: (300 / 20 + 120 / 35.5) / 2
+        postJson("/api/light-per-area?locationId=f1", building())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.locationId").value("f1"))
+                .andExpect(jsonPath("$.lightPerArea", closeTo((15.0 + 120.0 / 35.5) / 2, 1e-4)));
+    }
+
+    @Test
+    void lightPerAreaOfBuildingIsAverageOfFloors() throws Exception {
+        // b1: (f1 + f2) / 2, f2 = 250 / 18
+        double f1 = (15.0 + 120.0 / 35.5) / 2;
+        double f2 = 250.0 / 18.0;
+        postJson("/api/light-per-area", building())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.locationId").value("b1"))
-                .andExpect(jsonPath("$.area").value(73.5));
+                .andExpect(jsonPath("$.lightPerArea", closeTo((f1 + f2) / 2, 1e-4)));
     }
+
+    // --- funkcje jeszcze niezaimplementowane w modelu (zaślepki TODO) ---
 
     @Test
     void cubeOfFloorReturnsJson() throws Exception {
@@ -115,10 +133,4 @@ class BuildingInfoControllerTest {
                 .andExpect(jsonPath("$.cube").value(204.8));
     }
 
-    // --- funkcje jeszcze niezaimplementowane w modelu (zaślepki TODO) ---
-
-    @Test
-    void lightPerAreaIsNotImplementedYet() throws Exception {
-        postJson("/api/light-per-area?locationId=f2", building()).andExpect(status().isNotImplemented());
-    }
 }

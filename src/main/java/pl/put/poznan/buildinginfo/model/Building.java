@@ -88,15 +88,42 @@ public class Building implements Location {
         throw new UnsupportedOperationException("Ogrzewanie budynku (element #5) nie jest jeszcze zaimplementowane");
     }
 
+    /**
+     * Łączna moc oświetlenia budynku (element #4 rejestru produktu).
+     *
+     * @return suma {@link Floor#getLight()} wszystkich poziomów; {@code 0} dla budynku bez poziomów
+     */
     @Override
     public float getLight() {
-        // TODO (element #4, zespół): suma getLight() poziomów.
-        throw new UnsupportedOperationException("Moc oświetlenia budynku (element #4) nie jest jeszcze zaimplementowana");
+        float sum = 0f;
+        for (Floor floor : floors) {
+            sum += floor.getLight();
+        }
+        return sum;
     }
 
+    /**
+     * Moc oświetlenia na jednostkę powierzchni budynku (element #4 rejestru produktu).
+     * <p>
+     * Wyliczana jako <b>średnia arytmetyczna</b> mocy na m^2 poziomów ({@link Floor#getLightPerArea()}).
+     * Poziomy, dla których moc na m^2 nie jest określona (bez pomieszczeń lub tylko z pomieszczeniami
+     * o zerowej powierzchni – zob. {@link Floor#hasLightPerArea()}), są pomijane.
+     * <p>
+     * Przykład: poziomy o mocy 9 W/m^2 i 13 W/m^2 dają dla budynku {@code (9 + 13) / 2 = 11} W/m^2.
+     *
+     * @return średnia moc oświetlenia na m^2 z poziomów; {@code 0}, gdy żaden poziom nie ma
+     *         pomieszczenia o niezerowej powierzchni
+     */
     @Override
     public float getLightPerArea() {
-        // TODO (element #4, zespół): średnia moc oświetlenia / m^2 z poziomów.
-        throw new UnsupportedOperationException("Moc oświetlenia / m^2 (element #4) nie jest jeszcze zaimplementowana");
+        float sum = 0f;
+        int count = 0;
+        for (Floor floor : floors) {
+            if (floor.hasLightPerArea()) {
+                sum += floor.getLightPerArea();
+                count++;
+            }
+        }
+        return count == 0 ? 0f : sum / count;
     }
 }
