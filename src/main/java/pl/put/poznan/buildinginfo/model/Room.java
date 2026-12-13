@@ -50,6 +50,11 @@ public class Room implements Location {
         return area;
     }
 
+    /**
+     * Zwraca kubaturę pomieszczenia.
+     *
+     * @return kubatura pomieszczenia w m^3
+     */
     @Override
     public float getCube() {
         return cube;

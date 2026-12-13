@@ -7,8 +7,9 @@ import java.util.List;
 /**
  * Poziom (kondygnacja) – kompozyt zawierający pomieszczenia.
  * <p>
- * Powierzchnia jest sumą powierzchni pomieszczeń. Pozostałe metody obliczeniowe są
- * zaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
+ * Powierzchnia jest sumą powierzchni pomieszczeń.
+ * Kubatura jest sumą kubatur poziomów.
+ * Pozostałe metody obliczeniowe sązaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
  * rejestru produktu.
  */
 public class Floor implements Location {
@@ -65,10 +66,20 @@ public class Floor implements Location {
         return area;
     }
 
+    /**
+     * Oblicza kubaturę poziomu jako sumę kubatur jego pomieszczeń.
+     * Funkcja podaje wynik zaokrąglony do 1 miejsca po przecinku.
+     *
+     * @return kubatura poziomu w m^3
+     */
     @Override
     public float getCube() {
-        // TODO (element #3, zespół): suma getCube() pomieszczeń.
-        throw new UnsupportedOperationException("Kubatura poziomu (element #3) nie jest jeszcze zaimplementowana");
+        float cube = 0.0f;
+        for (Room room : rooms) {
+            cube += room.getCube();
+        }
+        float rounded = Math.round(cube*10.0f)/10.0f;
+        return rounded;
     }
 
     @Override

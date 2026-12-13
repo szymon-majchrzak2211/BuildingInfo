@@ -7,8 +7,9 @@ import java.util.List;
 /**
  * Budynek – kompozyt najwyższego poziomu, zawierający poziomy.
  * <p>
- * Powierzchnia jest sumą powierzchni poziomów. Pozostałe metody obliczeniowe są
- * zaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
+ * Powierzchnia jest sumą powierzchni poziomów.
+ * Kubatura jest sumą kubatur poziomów.
+ * Pozostałe metody obliczeniowe są zaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
  * rejestru produktu.
  */
 public class Building implements Location {
@@ -65,10 +66,20 @@ public class Building implements Location {
         return area;
     }
 
+    /**
+     * Oblicza kubaturę budynku jako sumę kubatur jego poziomów.
+     * Funkcja podaje wynik zaokrąglony do 1 miejsca po przecinku.
+     *
+     * @return kubatura budynku w m^3
+     */
     @Override
     public float getCube() {
-        // TODO (element #3, zespół): suma getCube() poziomów.
-        throw new UnsupportedOperationException("Kubatura budynku (element #3) nie jest jeszcze zaimplementowana");
+        float cube = 0.0f;
+        for (Floor floor : floors) {
+            cube += floor.getCube();
+        }
+        float rounded = Math.round(cube*10.0f)/10.0f;
+        return rounded;
     }
 
     @Override
