@@ -7,9 +7,9 @@ import java.util.List;
 /**
  * Poziom (kondygnacja) – kompozyt zawierający pomieszczenia.
  * <p>
- * Metody obliczeniowe to na razie zaślepki ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne
- * za elementy #2–#5 rejestru produktu. Dopóki zaślepka rzuca {@link UnsupportedOperationException},
- * REST API zwraca dla tej funkcji kod 501 (Not Implemented).
+ * Powierzchnia jest sumą powierzchni pomieszczeń. Pozostałe metody obliczeniowe są
+ * zaślepkami ({@code TODO}) do uzupełnienia przez osoby odpowiedzialne za elementy #3–#5
+ * rejestru produktu.
  */
 public class Floor implements Location {
 
@@ -51,10 +51,18 @@ public class Floor implements Location {
         return name;
     }
 
+    /**
+     * Oblicza powierzchnię poziomu jako sumę powierzchni jego pomieszczeń.
+     *
+     * @return powierzchnia poziomu w m^2
+     */
     @Override
     public float getArea() {
-        // TODO (element #2, zespół): suma getArea() pomieszczeń.
-        throw new UnsupportedOperationException("Powierzchnia poziomu (element #2) nie jest jeszcze zaimplementowana");
+        float area = 0.0f;
+        for (Room room : rooms) {
+            area += room.getArea();
+        }
+        return area;
     }
 
     @Override

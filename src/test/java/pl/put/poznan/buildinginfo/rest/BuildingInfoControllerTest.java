@@ -83,12 +83,23 @@ class BuildingInfoControllerTest {
                 .andExpect(jsonPath("$.message").value("id: pole wymagane"));
     }
 
-    // --- funkcje jeszcze niezaimplementowane w modelu (zaślepki TODO) ---
+    @Test
+    void areaOfFloorReturnsJson() throws Exception {
+        postJson("/api/area?locationId=f1", building())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.locationId").value("f1"))
+                .andExpect(jsonPath("$.area").value(55.5));
+    }
 
     @Test
-    void areaOfBuildingIsNotImplementedYet() throws Exception {
-        postJson("/api/area", building()).andExpect(status().isNotImplemented());
+    void areaOfBuildingReturnsJson() throws Exception {
+        postJson("/api/area", building())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.locationId").value("b1"))
+                .andExpect(jsonPath("$.area").value(73.5));
     }
+
+    // --- funkcje jeszcze niezaimplementowane w modelu (zaślepki TODO) ---
 
     @Test
     void cubeOfFloorIsNotImplementedYet() throws Exception {
